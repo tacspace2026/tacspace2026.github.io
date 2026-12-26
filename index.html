@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TacSpace — Kinematic Hand-Cloud Querying with Spatial Tactile-Geometric Fusion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;0,7..72,700;1,7..72,400&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20261226a">
+</head>
+<body>
+  <section class="cinema-hero" id="top">
+    <div class="hero-bg-layer">
+      <video class="hero-bg-video" id="heroBgVideo" autoplay muted loop playsinline preload="auto" poster="assets/figures/hero_poster.jpg?v=20261224grid">
+        <source src="assets/videos/teaser.mp4?v=20261224grid" type="video/mp4">
+      </video>
+      <div class="hero-bg-fallback" id="heroBgFallback"></div>
+      <div class="hero-scrim"></div>
+    </div>
+
+    <div class="hero-center">
+      <h1 class="hero-wordmark">TacSpace</h1>
+      <p class="hero-subtitle">Kinematic Hand-Cloud Querying with Spatial Tactile-Geometric Fusion for Contact-Rich Dexterous Manipulation</p>
+      <p class="hero-authors">
+        <span>Xingting Li<sup>1*</sup>,</span>
+        <span>Yifan Han<sup>2*</sup>,</span>
+        <span>Yue Yuan<sup>1*</sup>,</span>
+        <span>Wei Hou<sup>1*</sup>,</span>
+        <span>Han Liu<sup>1</sup>,</span>
+        <span>Congsheng Xu<sup>2</sup>,</span>
+        <span>Chuqiao Lyu<sup>3&dagger;</sup>,</span>
+        <span>Shoujie Li<sup>4&dagger;</sup>,</span>
+        <span>Wenbo Ding<sup>1&dagger;</sup></span>
+      </p>
+      <p class="hero-affils">
+        <span><sup>1</sup>Tsinghua University</span>
+        <span><sup>2</sup>Shanghai Jiao Tong University</span>
+        <span><sup>3</sup>Xspark AI</span>
+        <span><sup>4</sup>Nanyang Technological University</span>
+      </p>
+      <p class="hero-notes"><sup>*</sup>Equal contribution &nbsp;&middot;&nbsp; <sup>&dagger;</sup>Corresponding authors</p>
+      <div class="hero-actions">
+        <a class="hero-btn" href="https://arxiv.org/pdf/2612.39639" target="_blank" rel="noopener noreferrer" data-goatcounter-click="btn-paper" data-goatcounter-title="Click: Paper (PDF)">
+          <svg viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M4 2.2h5.2L12.5 5.5v8.3H4V2.2zM9 2.4v3.3h3.3M5.8 8.3h4.4M5.8 10.8h4.4"></path>
+          </svg>
+          <span>Paper</span>
+        </a>
+        <a class="hero-btn" href="https://arxiv.org/abs/2612.39639" target="_blank" rel="noopener noreferrer" data-goatcounter-click="btn-arxiv" data-goatcounter-title="Click: arXiv">
+          <svg viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M4.2 2.4h7.6v11.2L8 11.2l-3.8 2.4V2.4z"></path>
+          </svg>
+          <span>arXiv</span>
+        </a>
+        <a class="hero-btn" href="#bibtex" data-goatcounter-click="btn-cite" data-goatcounter-title="Click: Cite">
+          <svg viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M6.4 5.2H3.6v3.2h2.4c0 1.4-.6 2.3-1.8 2.8M12.6 5.2H9.8v3.2h2.4c0 1.4-.6 2.3-1.8 2.8"></path>
+          </svg>
+          <span>Cite</span>
+        </a>
+      </div>
+    </div>
+
+    <a href="#tldr" class="scroll-down" aria-label="Scroll to overview">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </a>
+  </section>
+
+  <div class="doc-shell">
+    <main class="doc-main">
+      <section class="doc-section tldr-section" id="tldr">
+        <h2>Overview</h2>
+
+        <div class="teaser-anim-wrap">
+          <div class="teaser-anim-stage figure-zoomable" id="teaserAnimStage" data-step="0" data-lightbox-src="assets/figures/teaser.webp" data-lightbox-caption="TacSpace overview: (a) Hand-grounding, (b) TacSpace architecture, and (c) Six contact-rich manipulation tasks.">
+            <img class="teaser-sizer" src="assets/figures/teaser.webp" alt="" aria-hidden="true">
+            <img class="teaser-layer teaser-layer-1" src="assets/figures/teaser.webp" alt="Hand-grounding motivation">
+            <img class="teaser-layer teaser-layer-2" src="assets/figures/teaser.webp" alt="TacSpace multimodal inputs">
+            <img class="teaser-layer teaser-layer-3" src="assets/figures/teaser.webp" alt="TacSpace hand-anchored querying">
+            <img class="teaser-layer teaser-layer-4" src="assets/figures/teaser.webp" alt="Six contact-rich manipulation tasks">
+          </div>
+          <div class="video-control-bar teaser-control-bar">
+            <div class="text-tabs" id="teaserStepTabs">
+              <button type="button" class="text-tab active" data-step="1">1. Hand-Grounding</button>
+              <button type="button" class="text-tab" data-step="2">2. Multimodal Inputs</button>
+              <button type="button" class="text-tab" data-step="3">3. Hand-Anchored Querying</button>
+              <button type="button" class="text-tab" data-step="4">4. Manipulation Tasks</button>
+            </div>
+            <div class="toolbar-right">
+              <button type="button" class="quiet-action active" id="teaserLoopBtn">Auto Loop</button>
+              <button type="button" class="quiet-action" id="teaserShowAllBtn">Show All</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="overview-prose">
+          <div class="overview-group">
+            <h3 class="overview-subhead">Challenge</h3>
+            <ul class="overview-bullets">
+              <li>Single-view 3D visual policies suffer from hand self-occlusion and cannot directly perceive contact states.</li>
+              <li>Global visual-tactile compression loses spatial correspondence between fingertip contact and local object geometry.</li>
+            </ul>
+          </div>
+          <div class="overview-group">
+            <h3 class="overview-subhead">Key Idea</h3>
+            <ul class="overview-bullets">
+              <li>Forward kinematics incorporates the articulated hand surface into both 3D scene and three-axis tactile clouds.</li>
+              <li>Hand-anchored querying retrieves local visual-tactile cues and injects them residually into flow-matching action generation.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="overview-metrics">
+          <div>
+            <strong>77.8%</strong>
+            <span>Mean ID success (+13.4 pt over best baseline, single multi-task policy)</span>
+          </div>
+          <div>
+            <strong>65.0%</strong>
+            <span>Zero-shot OOD success (+23.3 pt over FP3 across four zero-shot tasks)</span>
+          </div>
+          <div>
+            <strong>180</strong>
+            <span>Real-world nominal trials per method across six contact-rich tasks</span>
+          </div>
+        </div>
+      </section>
+
+      <article class="doc-section" id="visualizations">
+        <h2>Task Visualizations</h2>
+        <p class="section-sub">FK-completed 3D hand geometry and three-axis fingertip touch across six contact-rich tasks.</p>
+
+        <div class="primary-video-block" id="primaryVideoHost"></div>
+
+        <div class="video-control-bar">
+          <div class="task-caption-line task-caption-inline">
+            <strong id="taskTitle"></strong>
+            <span id="taskDesc"></span>
+          </div>
+          <div class="text-tabs speed-tabs" id="speedGroup">
+            <button type="button" class="text-tab active" data-speed="1">1&times;</button>
+            <button type="button" class="text-tab" data-speed="2">2&times;</button>
+            <button type="button" class="text-tab" data-speed="4">4&times;</button>
+          </div>
+        </div>
+
+        <div class="thumb-gallery" id="taskTabs" role="tablist" aria-label="Real-world tasks"></div>
+      </article>
+
+      <article class="doc-section" id="compare">
+        <h2>In-Distribution Success vs. Failure</h2>
+        <p class="section-sub">TacSpace success vs. representative failure cases across six tasks.</p>
+
+        <div class="versus-grid">
+          <div>
+            <div class="versus-head">TacSpace (Success)</div>
+            <div id="compareSuccessHost"></div>
+          </div>
+          <div>
+            <div class="versus-head versus-head-muted">Failure Case</div>
+            <div id="compareFailHost"></div>
+          </div>
+        </div>
+
+        <div class="video-control-bar">
+          <div class="text-tabs" id="compareCaseTabs">
+            <button type="button" class="text-tab active" data-case="1">Case 1</button>
+            <button type="button" class="text-tab" data-case="2">Case 2</button>
+          </div>
+          <div class="toolbar-right">
+            <button type="button" class="quiet-action" id="syncCompareBtn">Sync Replay</button>
+          </div>
+        </div>
+
+        <div class="thumb-gallery" id="compareTaskTabs" role="tablist" aria-label="In-distribution comparison tasks"></div>
+      </article>
+
+      <article class="doc-section" id="ood">
+        <h2>Out-of-Distribution Generalization</h2>
+        <p class="section-sub">Zero-shot transfer across workspace height, object load, appearance/shape, and lighting variations, and few-shot (30-demo LoRA) adaptation to a shifted target slot and a novel spray bottle.</p>
+
+        <div class="primary-video-block" id="oodSuccessHost"></div>
+        <div class="ood-copy" id="oodCopy"></div>
+        <div class="thumb-gallery" id="oodTabs" role="tablist" aria-label="OOD conditions"></div>
+      </article>
+
+      <article class="doc-section" id="method">
+        <h2>How TacSpace Works</h2>
+        <div class="method-pillars">
+          <div>
+            <strong>Kinematic Hand-Cloud Querying</strong>
+            <p>Maps the hand surface and three-axis taxels into one robot frame with shared anchors.</p>
+          </div>
+          <div>
+            <strong>Condition-Guided Tactile-Geometric Fusion</strong>
+            <p>Uses global multimodal context to query corresponding local scene and tactile features at shared hand anchors.</p>
+          </div>
+          <div>
+            <strong>3D Tactile Policy</strong>
+            <p>Refines the action condition via a gated residual before flow-matching action generation.</p>
+          </div>
+        </div>
+
+        <div class="text-tabs solo-tabs" id="methodFigTabs">
+          <button type="button" class="text-tab active" data-mfig="pipeline">Architecture</button>
+          <button type="button" class="text-tab" data-mfig="fk">FK Registration</button>
+        </div>
+
+        <div id="mfigPipeline">
+          <div class="flow-stage figure-zoomable" id="pipelineFlowStage" data-flow="all" data-lightbox-src="assets/figures/pipeline.webp?v=20261226a" data-lightbox-caption="TacSpace architecture pipeline.">
+            <img class="flow-base" src="assets/figures/pipeline.webp?v=20261226a" alt="TacSpace architecture" loading="lazy">
+            <img class="flow-hl flow-p-1" src="assets/figures/pipeline.webp?v=20261226a" alt="" aria-hidden="true">
+            <img class="flow-hl flow-p-2" src="assets/figures/pipeline.webp?v=20261226a" alt="" aria-hidden="true">
+            <img class="flow-hl flow-p-3" src="assets/figures/pipeline.webp?v=20261226a" alt="" aria-hidden="true">
+            <img class="flow-hl flow-p-4" src="assets/figures/pipeline.webp?v=20261226a" alt="" aria-hidden="true">
+          </div>
+          <div class="video-control-bar teaser-control-bar">
+            <div class="text-tabs" id="pipelineFlowTabs">
+              <button type="button" class="text-tab active" data-flow="1">1. Multimodal Encoders</button>
+              <button type="button" class="text-tab" data-flow="2">2. Shared-Anchor Alignment</button>
+              <button type="button" class="text-tab" data-flow="3">3. 3D Backbone &amp; Gated Query</button>
+              <button type="button" class="text-tab" data-flow="4">4. Action Expert</button>
+            </div>
+            <div class="toolbar-right">
+              <button type="button" class="quiet-action active" id="pipelineAutoBtn">Auto Flow</button>
+              <button type="button" class="quiet-action" id="pipelineAllBtn">Show All</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="mfigFk" hidden>
+          <div class="flow-stage figure-zoomable" id="fkFlowStage" data-flow="all" data-lightbox-src="assets/figures/fk_tactile_flow.webp?v=20261222a" data-lightbox-caption="Hand-anchored 3D representations: raw vs. FK-augmented scene clouds and five fingertip arrays.">
+            <img class="flow-base" src="assets/figures/fk_tactile_flow.webp?v=20261222a" alt="FK tactile flow" loading="lazy">
+            <img class="flow-hl flow-f-1" src="assets/figures/fk_tactile_flow.webp?v=20261222a" alt="" aria-hidden="true">
+            <img class="flow-hl flow-f-2" src="assets/figures/fk_tactile_flow.webp?v=20261222a" alt="" aria-hidden="true">
+            <img class="flow-hl flow-f-3" src="assets/figures/fk_tactile_flow.webp?v=20261222a" alt="" aria-hidden="true">
+            <img class="flow-hl flow-f-4" src="assets/figures/fk_tactile_flow.webp?v=20261222a" alt="" aria-hidden="true">
+          </div>
+          <div class="video-control-bar teaser-control-bar">
+            <div class="text-tabs" id="fkFlowTabs">
+              <button type="button" class="text-tab active" data-flow="1">1. Raw vs. +FK</button>
+              <button type="button" class="text-tab" data-flow="2">2. Visual &amp; Tactile Projection</button>
+              <button type="button" class="text-tab" data-flow="3">3. FK Hand Grounding</button>
+              <button type="button" class="text-tab" data-flow="4">4. Visual-Tactile Fusion</button>
+            </div>
+            <div class="toolbar-right">
+              <button type="button" class="quiet-action active" id="fkAutoBtn">Auto Flow</button>
+              <button type="button" class="quiet-action" id="fkAllBtn">Show All</button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="doc-section" id="results">
+        <h2>Quantitative Summary</h2>
+        <div class="text-tabs solo-tabs" id="resultTabs">
+          <button type="button" class="text-tab active" data-view="main">Main Benchmark</button>
+          <button type="button" class="text-tab" data-view="ood">OOD Transfer</button>
+          <button type="button" class="text-tab" data-view="ablation">Ablation Study</button>
+        </div>
+
+        <div class="chart-block">
+          <div class="chart-head">
+            <div>
+              <h4 id="chartTitle"></h4>
+              <p id="chartSub"></p>
+            </div>
+            <div class="chart-legend" id="chartLegend"></div>
+          </div>
+          <div class="svg-wrap" id="chartHost"></div>
+          <div class="table-wrap">
+            <table class="doc-table" id="resultTable"></table>
+          </div>
+        </div>
+      </article>
+
+      <article class="doc-section" id="analysis">
+        <h2>Inside the Policy</h2>
+        <div class="text-tabs solo-tabs" id="analysisTabs">
+          <button type="button" class="text-tab active" data-ana="sensitivity">Action Sensitivity</button>
+          <button type="button" class="text-tab" data-ana="raincloud">3D Hand-Target Accuracy</button>
+          <button type="button" class="text-tab" data-ana="counterfactual">Counterfactual Sensitivity</button>
+          <button type="button" class="text-tab" data-ana="dynamics">Querying Dynamics</button>
+        </div>
+
+        <div id="anaSensitivity">
+          <figure class="doc-figure analysis-fig-stage figure-zoomable" data-lightbox-src="assets/figures/action_sensitivity.webp" data-lightbox-caption="Spatial action sensitivity across six tasks.">
+            <img src="assets/figures/action_sensitivity.webp" alt="Spatial action sensitivity" loading="lazy">
+          </figure>
+          <p class="takeaway-line">Unlike the ablations, TacSpace concentrates spatial action sensitivity on the manipulating hand and active contact regions.</p>
+        </div>
+
+        <div id="anaRaincloud" hidden>
+          <figure class="doc-figure analysis-fig-stage figure-zoomable" data-lightbox-src="assets/figures/hand_target_raincloud.webp?v=20261222a" data-lightbox-caption="3D hand-target prediction errors across 60 observations per task, with uncentered raw errors (mean ± SE, mm) in top-right insets.">
+            <img src="assets/figures/hand_target_raincloud.webp?v=20261222a" alt="3D hand-target prediction errors" loading="lazy">
+          </figure>
+          <p class="takeaway-line">Both centered and raw mean 8-step finger-pad errors decrease monotonically from w/o Hand Query to w/ Hand Query to TacSpace, reducing raw mean error by 9.4%&ndash;15.4% relative to w/o Hand Query.</p>
+        </div>
+
+        <div id="anaCounterfactual" hidden>
+          <figure class="doc-figure analysis-fig-stage figure-zoomable" data-lightbox-src="assets/figures/counterfactual_analysis.webp?v=20261222a" data-lightbox-caption="Counterfactual masking and tactile sensitivity: (a) 8th-step hand pose shift under 80% proximal scene masking, (b) progressive scene masking drift, and (c) tactile-zeroing vs. 80% masking drift.">
+            <img src="assets/figures/counterfactual_analysis.webp?v=20261222a" alt="Counterfactual masking and tactile sensitivity" loading="lazy">
+          </figure>
+          <p class="takeaway-line">Across 80% proximal scene masking and independent tactile zeroing, TacSpace combines the lowest visual masking drift (0.62&deg;) with the strongest tactile-zeroing response (1.11&deg;, 1.78&times; mean ratio).</p>
+        </div>
+
+        <div id="anaDynamics" hidden>
+          <figure class="doc-figure analysis-fig-stage figure-zoomable" data-lightbox-src="assets/figures/visuotactile_readout_dynamics.webp" data-lightbox-caption="Hand-anchored visual-tactile querying dynamics in Tea Pouring and Plant Watering.">
+            <img src="assets/figures/visuotactile_readout_dynamics.webp" alt="Hand-anchored visual-tactile querying dynamics" loading="lazy">
+          </figure>
+          <p class="takeaway-line">Scene features lead pre-contact alignment, while tactile attention rises sharply and holds near 75% during sustained contact and actuation.</p>
+        </div>
+      </article>
+
+      <article class="doc-section" id="citation">
+        <h2>Citation</h2>
+        <div class="bib-box" id="bibtex">
+          <div class="bib-bar">
+            <span>BibTeX</span>
+            <button type="button" class="quiet-action" id="copyBibBtn">Copy</button>
+          </div>
+          <pre id="bibCode"></pre>
+        </div>
+      </article>
+    </main>
+
+    <aside class="toc-rail" aria-label="Table of contents">
+      <nav class="toc" aria-label="Contents">
+        <p class="toc__title">
+          <svg viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M2.5 4h11M2.5 8h8M2.5 12h10"></path>
+          </svg>
+          <span>On this page</span>
+        </p>
+        <ul class="toc__list" id="tocList"></ul>
+        <a class="toc__top" href="#top">
+          <svg viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M8 12.5V3.5M4.5 7L8 3.5L11.5 7"></path>
+          </svg>
+          <span>Back to Top</span>
+        </a>
+      </nav>
+    </aside>
+  </div>
+
+  <footer class="doc-footer">
+    <div class="doc-footer-inner">
+      <span>TacSpace</span>
+      <span>Kinematic Hand-Cloud Querying with Spatial Tactile-Geometric Fusion</span>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close">&times;</button>
+    <div class="lightbox-body">
+      <img id="lightboxImg" src="" alt="">
+      <p id="lightboxCaption"></p>
+    </div>
+  </div>
+
+  <script src="shared/data.js?v=20261224c"></script>
+  <script src="app.js?v=20261223b"></script>
+  <script data-goatcounter="https://tacspace2026.goatcounter.com/count"
+          async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
